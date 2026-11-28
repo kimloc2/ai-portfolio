@@ -22,7 +22,7 @@ db_markoer.execute("""
 
 test_mail = "Emne: Din ordre #1402943 er på vej. Vi har pakket din pakke."
 instruks = f"Kategoriser denne mail med ét ord (Ordre, Job eller Aftale): {test_mail}"
-ai_svar = ai_klient.models.generate_content(model="gemini-2.5-flash", contents=instruks)
+ai_svar = ai_klient.models.generate_content(model="gemini-3.8-flash", contents=instruks)
 fundet_kategori = ai_svar.text.strip()
 
 db_markoer.execute(
