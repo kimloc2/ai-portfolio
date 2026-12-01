@@ -1,0 +1,24 @@
+# Navnet på vores workflow
+name: Python CI
+
+# Hvornår skal vores workflow starte?
+on:
+  push:
+  workflow_dispatch:
+
+# Definer vores arbejdsopgaver
+jobs:
+  test:
+
+    # Start en midlertidig Linux-maskine hos GitHub
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Kontrollér hvilken Python-version der er installeret
+      - name: Kontroller Python
+        run: python3 --version
+
+      # Kontrollér at Python kan udføre en beregning
+      - name: Test Python
+        run: python3 -c "assert 2 + 2 == 4; print('Python virker')"
